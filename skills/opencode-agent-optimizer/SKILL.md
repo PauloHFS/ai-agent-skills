@@ -46,8 +46,8 @@ Para evitar alucinações (ex: um pesquisador tentando editar código), configur
 Adapte as escolhas propostas dependendo dos requerimentos do usuário e ferramentas locais.
 
 ## Arquivos Alvo
-- `/Users/paulohernane/.config/opencode/opencode.json` (apenas para `model` e `small_model`)
-- `/Users/paulohernane/.config/opencode/oh-my-opencode-slim.jsonc` (para orquestrar a array completa: `model`, `fallback_models`, `skills`, `mcps` por agente).
+- `~/.config/opencode/opencode.json` (apenas para `model` e `small_model`)
+- `~/.config/opencode/oh-my-opencode-slim.jsonc` (para orquestrar a array completa: `model`, `fallback_models`, `skills`, `mcps` por agente).
 
 ## Passo 5: Finalização
 Reescreva os arquivos usando as ferramentas adequadas e apresente ao usuário um relatório claro sobre a estratégia adotada, focando em como o budget foi blindado e por que o isolamento de skills tornará o agente mais esperto e focado.

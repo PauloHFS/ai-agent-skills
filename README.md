@@ -18,14 +18,14 @@ Por exemplo, para instalar o `opencode-agent-optimizer`:
 
 ```bash
 # Exemplo genérico, substitua de acordo com a ferramenta de CLI que você utiliza:
-npx skills add github:SeuUsuario/ai-agent-skills/skills/opencode-agent-optimizer
+npx skills add github:PauloHFS/ai-agent-skills/skills/opencode-agent-optimizer
 ```
 
 Ou, se preferir adicionar manualmente:
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/SeuUsuario/ai-agent-skills.git
+   git clone https://github.com/PauloHFS/ai-agent-skills.git
    ```
 2. Copie a pasta da skill desejada para a sua pasta de configurações locais (geralmente `~/.gemini/config/skills/`).
 

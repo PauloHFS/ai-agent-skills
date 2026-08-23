@@ -9,7 +9,14 @@ Este monorepo contém habilidades que ajudam agentes de inteligência artificial
 | Nome | Descrição | Comando de Instalação |
 | ---- | --------- | --------------------- |
 | [agentic-qa](./skills/agentic-qa/SKILL.md) | Suíte autônoma de QA & testes E2E com emulação de personas, discovery de bugs, triagem de issues e correções paralelas. | `npx skills add github:PauloHFS/ai-agent-skills/skills/agentic-qa` |
+| [security](./skills/security-router/SKILL.md) | **Router de segurança** — ponto de entrada único para escolher entre 6 skills especializadas (API, arquitetura, frontend, backend, LLM runtime, LLM assessment). | `npx skills add github:PauloHFS/ai-agent-skills/skills/security` |
+| [api-security](./skills/api-security/SKILL.md) | Checklist de segurança de API. Use ao criar, modificar ou revisar endpoints, rotas REST, controllers, middlewares de autenticação ou qualquer código que expõe uma API. | `npx skills add github:PauloHFS/ai-agent-skills/skills/api-security` |
+| [architecture-security](./skills/architecture-security/SKILL.md) | Checklist de segurança de arquitetura. Use ao desenhar, discutir ou revisar arquitetura de sistemas, infraestrutura, cloud, pipelines CI/CD, diagramas de fluxo ou decisões arquiteturais. | `npx skills add github:PauloHFS/ai-agent-skills/skills/architecture-security` |
+| [frontend-security](./skills/frontend-security/SKILL.md) | Checklist de segurança frontend e UI/UX. Use ao criar ou modificar componentes de interface, formulários, páginas web, aplicações SPA, CSS, HTML ou qualquer código frontend. | `npx skills add github:PauloHFS/ai-agent-skills/skills/frontend-security` |
+| [llm-guardrails](./skills/llm-guardrails/SKILL.md) | Implementa guardrails de segurança para IA generativa e pipelines LLM/RAG (validação de input, PII scanning, rate limiting, circuit breaker, LGPD compliance). Use ao proteger ou corrigir gaps de segurança de IAs integradas em pipelines com plugins e RAG. | `npx skills add github:PauloHFS/ai-agent-skills/skills/llm-guardrails` |
+| [llm-security-assessment](./skills/llm-security-assessment/SKILL.md) | Avalia segurança em contextos de IA generativa (RAG/LLMs) contra vulnerabilidades de OWASP LLM 2025, prioriza ações, e retorna matriz de risco e gaps. | `npx skills add github:PauloHFS/ai-agent-skills/skills/llm-security-assessment` |
 | [opencode-agent-optimizer](./skills/opencode-agent-optimizer/SKILL.md) | Otimiza configurações e modelos do OpenCode Go (budget, skills, MCPs) via regras determinísticas de alocação. | `npx skills add github:PauloHFS/ai-agent-skills/skills/opencode-agent-optimizer` |
+| [secure-coding](./skills/secure-coding/SKILL.md) | Regras de codificação segura para qualquer código de aplicação. Use ao escrever, modificar ou revisar código backend. Cobre validação de entrada, proteção contra injeção, criptografia, headers, cookies, logging e dependências. | `npx skills add github:PauloHFS/ai-agent-skills/skills/secure-coding` |
 
 ## ⚙️ Como Instalar
 

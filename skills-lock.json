@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "api-security": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/api-security/SKILL.md",
+      "computedHash": "0b82a34deeed019872703a53630bfb322f3303b58054c577188eb2af9fc933f8"
+    },
+    "architecture-security": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/architecture-security/SKILL.md",
+      "computedHash": "e83e721f1b700f1eb116ff1eaea96d2b6a42d888eed427e5181e498cbd26255a"
+    },
+    "frontend-security": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-security/SKILL.md",
+      "computedHash": "c6283e1654bf48a35fddf4ca85c01653cc1ffb3a3a1f89d75712ce6d7745c78d"
+    },
+    "llm-guardrails": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/llm-guardrails/SKILL.md",
+      "computedHash": "6b6e85e595d01b2f9253ab0b31cf4a96cc87b81b9810810a0b6d5b2645bc3ace"
+    },
+    "llm-security-assessment": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/llm-security-assessment/SKILL.md",
+      "computedHash": "12167c28d3b7e4a3292359691b010a2205550b2250aa90271e7f06f93a2d91c9"
+    },
+    "secure-coding": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/secure-coding/SKILL.md",
+      "computedHash": "c0c5e17ea6afff6a6e1bdcaebc71e7c092e04b6c03d47dc4268bc1b7874c3362"
+    },
+    "security": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/security-router/SKILL.md",
+      "computedHash": "829f428d7d29822a2a08f6b344466529b971050e0813ebc0038dad3eff976140"
+    }
+  }
+}

@@ -27,8 +27,14 @@ Skill para scaffold de testes autônomos de QA, emulação de personas de usuár
 Ao preparar um projeto para Agentic QA:
 1. Verifique se `.agentic-qa/` existe no repositório.
 2. Caso ausente, crie o diretório e os arquivos base: `framework.md`, `product/default.md`, `stories/smoke.md` e `personas/default.yaml`.
-3. **Critério de Conclusão**: O diretório `.agentic-qa/` existe contendo os 4 arquivos base parseáveis e prontos para execução.
-
+3. **Configuração de `.gitignore`**: Adicione as entradas temporárias de QA ao `.gitignore` do repositório:
+   ```gitignore
+   # Agentic QA temporary state & artifacts
+   .agentic-qa/latest-run.json
+   .agentic-qa/artifacts/
+   .agentic-qa/*.log
+   ```
+4. **Critério de Conclusão**: O diretório `.agentic-qa/` foi instanciado com os 4 arquivos base e o `.gitignore` atualizado protegendo o estado temporário.
 ---
 
 ## 2. Pre-check & Validação de Ambiente

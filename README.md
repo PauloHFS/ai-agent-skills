@@ -8,7 +8,8 @@ Este monorepo contém habilidades que ajudam agentes de inteligência artificial
 
 | Nome | Descrição |
 | ---- | --------- |
-| [opencode-agent-optimizer](./skills/opencode-agent-optimizer/SKILL.md) | Atualiza os modelos e configurações do OpenCode Go buscando ativamente rankings, analisando custos no budget compartilhado e aplicando isolamento de skills/MCPs. |
+| [agentic-qa](./skills/agentic-qa/SKILL.md) | Skill de Agentic QA & testes E2E com emulação de personas, discovery de bugs, validação de fluxos, triagem de issues e PRs autônomos. |
+| [opencode-agent-optimizer](./skills/opencode-agent-optimizer/SKILL.md) | Otimiza configurações e modelos do OpenCode Go (budget, skills, MCPs) via regras determinísticas de alocação. |
 
 ## ⚙️ Como Instalar
 

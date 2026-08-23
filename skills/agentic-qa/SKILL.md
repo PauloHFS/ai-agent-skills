@@ -1,49 +1,66 @@
 ---
 name: agentic-qa
-description: Agentic QA & E2E testing skill for user persona emulation, bug discovery, workflow validation, issue triage, parallel fixes, and PR reviews. Use when setting up agentic QA, creating test personas/stories, running automated user emulation tests, or triaging and fixing QA-discovered issues.
+description: Executa suíte autônoma de QA/E2E com emulação de personas, navegação de browser, discovery de bugs, triagem de issues e correções em paralelo. Use para scaffold .agentic-qa, emulação de usuários, testes de navegação, triagem ou correções autônomas de QA.
 ---
 
-# Agentic QA & E2E Testing Skill
+# Agentic QA & E2E Testing
 
-Skill especializada em emulação de usuários (personas), discovery de bugs, validação de fluxos de navegação e triagem/resolução autônoma de issues em repositórios.
+Skill para scaffold de testes autônomos de QA, emulação de personas de usuário via browser, discovery/reporte de bugs e triagem com correções paralelas.
+
+> **Regra Anti-Atalho**: NUNCA substitua a execução da matriz de personas por testes unitários/estáticos como `npm run test` ou `vitest`. Esta skill EXIGE navegação e emulação real de browser por persona contra cada story.
 
 ---
-
-## 1. Arquitetura de Contexto e Diretórios
-
-Para executar a suíte de testes de forma determinística e combinatória ($N \text{ personas} \times M \text{ stories}$), organize o repositório na seguinte estrutura:
 
 ```text
 .agentic-qa/
-├── framework.md           # Regras globais de teste, asserções e logging
+├── framework.md           # Regras globais de teste, asserções, seletores e logging
+├── latest-run.json        # Arquivo temporário de estado da matriz (gerado na execução)
 ├── product/               # Documentação de contexto e regras de negócio
 │   └── <feature>.md       # Ex: search.md, checkout.md, auth.md
 ├── stories/               # Casos de uso e roteiros de navegação declarativos
 │   └── <workflow>.md      # Ex: search.md, checkout-flow.md
-└── personas/              # Perfis de emulação estruturados
+└── personas/              # Perfis de emulação estruturados em YAML
     └── <persona>.yaml     # Ex: default.yaml, dona_maria.yaml
 ```
 
-### Inicialização e Scaffold
+### Scaffold e Inicialização
 Ao preparar um projeto para Agentic QA:
 1. Verifique se `.agentic-qa/` existe no repositório.
-2. Caso não exista, crie o diretório e os arquivos base (`framework.md`, `product/`, `stories/`, `personas/`).
-3. Crie ao menos uma persona padrão (`personas/default.yaml`) e um workflow inicial (`stories/smoke.md`).
+2. Caso ausente, crie o diretório e os arquivos base: `framework.md`, `product/default.md`, `stories/smoke.md` e `personas/default.yaml`.
+3. **Critério de Conclusão**: O diretório `.agentic-qa/` existe contendo os 4 arquivos base parseáveis e prontos para execução.
 
 ---
 
-## 2. Padrão de Schemas (YAML vs Markdown)
+## 2. Pre-check & Validação de Ambiente
 
-* **`.md` (Comportamento e Contexto):** Usado exclusivamente para documentação de produto (`product/`), roteiros de navegação (`stories/`) e frameworks de execução (`framework.md`).
-* **`.yaml` (Estado e Parâmetros):** Usado obrigatoriamente para personas (`personas/`). Elimina desvios de padrão (*pattern drift*) e mapeia parâmetros diretamente para chamadas de ferramentas de browser.
+Antes de iniciar a matriz de emulação, valide e garanta a prontidão de todos os serviços necessários:
 
-### Schema Padrão de Persona (`personas/<nome>.yaml`)
+1. **Inspeção de Infraestrutura e Serviços**:
+   * **Containers / Docker / OrbStack**: Se o projeto depende de banco de dados ou microserviços em container, verifique a execução (`docker ps` ou similar). Se inativos, suba os serviços (`docker compose up -d`).
+   * **Supabase / BaaS**: Se utilizado Supabase local ou outro BaaS, valide o status (`supabase status`). Suba se necessário (`supabase start`).
+   * **Frontend / Server App**: Verifique se a aplicação web está ativa na porta/URL alvo da story (ex: `http://localhost:3000` ou `5173`). Se inativa, inicie o dev server via `hub` (`op: "start"`, ex: `npm run dev`) e aguarde prontidão no log/porta.
+   * **Backend / API**: Se houver servidor API em porta distinta, verifique conectividade HTTP antes de prosseguir.
+   * **Mobile / Emulador**: Se a persona especificar `device.type: mobile` com app nativo, valide se o emulador/simulador (Android Emulator / iOS Simulator / Metro) está acessível.
+2. **Diagnóstico e Bloqueio de Pré-requisitos (Pre-check Failure)**:
+   * Se algum serviço, banco ou servidor web não estiver responsivo e não puder ser iniciado automaticamente:
+   * O agente DEVE **interromper a execução imediatamente** e reportar explicitamente a rota/porta inacessível junto com a instrução de comando para o usuário.
+   * Exemplo de mensagem: `❌ Pre-check Agentic QA: O serviço [Frontend/API] em http://localhost:8000 não respondeu. Execute 'npm run dev' (ou o comando equivalente) no terminal e re-execute a suíte.`
+
+3. **Critério de Conclusão do Pre-check**: Todos os endpoints, bancos e serviços exigidos pelas stories estão ativos e respondendo a requisições HTTP < 500, ou o agente exibiu o aviso de bloqueio indicando o comando exato necessário.
+---
+
+## 3. Schemas e Formatos Declarativos
+
+* **Markdown (`.md`)**: Documentação de produto (`product/`), roteiros de navegação (`stories/`) e regras de execução (`framework.md`).
+* **YAML (`.yaml`)**: Estado, contexto técnico e limites comportamentais da persona (`personas/`). Mapeia diretamente para chamadas de ferramentas de browser.
+
+### Schema de Persona (`personas/<nome>.yaml`)
 
 ```yaml
 persona:
   # Identity / Context
-  name: "Nome da Persona"
-  bio: "Descrição breve de perfil, senioridade técnica e contexto."
+  name: "Dona Maria"
+  bio: "Usuária não-técnica, navegação cautelosa."
   disability: null # null | color_blind_deuteranopia | color_blind_protanopia | low_vision
 
   # Geo / Region
@@ -80,47 +97,102 @@ persona:
     timeout: 6000 # Tempo máximo aceito de espera por recursos (ms)
 ```
 
+### Schema de Roteiro (`stories/<workflow>.md`)
+
+```markdown
+# Story: <Nome do Roteiro>
+Target: <URL relativa ou rota base>
+Prerequisites: <Estado prévio ou autenticação necessária>
+
+## Steps
+1. Navigate to `<rota>`
+2. Wait for `<seletor ou texto>`
+3. Action: `<click|type|select>` on `<seletor>` value `<valor>`
+4. Assert: `<condição esperada em tela ou resposta HTTP>`
+```
+
+### Schema de Framework (`framework.md`)
+
+```markdown
+# Framework Rules
+- Global Timeout: 10000ms
+- Screenshot on Failure: true
+- Console Error Threshold: ignore non-fatal warnings; report unhandled exceptions & 5xx HTTP responses
+- Deduplication: Check existing open issues before reporting new bugs
+```
+
+### Schema de Estado de Execução (`latest-run.json`)
+
+```json
+{
+  "started_at": "2026-08-22T10:00:00Z",
+  "status": "in_progress",
+  "matrix": [
+    {
+      "persona": "dona_maria.yaml",
+      "story": "checkout-flow.md",
+      "status": "passed", // "pending" | "passed" | "failed"
+      "duration_ms": 4200,
+      "errors": [],
+      "artifacts": {
+        "screenshots": ["artifact://screenshot-1.png"],
+        "console_logs": []
+      }
+    }
+  ]
+}
+```
 ---
 
-## 3. Pipeline de Execução do Agente
+## 4. Pipeline de Execução
 
-### Fase 1: Discovery & Emulação (QA Agent)
+### Fase 1: Matriz Combinatória de Emulação ($N \text{ Personas} \times M \text{ Stories}$)
 
-1. **Configuração de Ambiente:**
-   * Ler `personas/<persona>.yaml`.
-   * Inicializar a ferramenta de automação (Playwright / Puppeteer / Browser Agent).
-   * Configurar `viewport`, `locale`, `timezone`, emulação de rede (*throttling*) e filtros de acessibilidade conforme especificado no YAML.
+O agente DEVE iterar de forma explícita sobre a matriz de execução:
 
-2. **Execução do Roteiro:**
-   * Carregar `product/<feature>.md` como contexto de regras de negócio.
-   * Executar o fluxo descrito em `stories/<workflow>.md` respeitando as limitações comportamentais da persona (tolerância de rede, timeouts, tentativas de retry).
+$$\text{Execuções} = \{ (P, S) \mid P \in \text{Personas}, S \in \text{Stories} \}$$
 
-3. **Registro de Falhas (Issue Creation):**
-   * Ao detectar falhas visuais, erros de console, bloqueios de usabilidade ou timeouts estourados:
-   * Validar deduplicação antes de reportar.
-   * Abrir issue no GitHub/GitLab com o template:
-     * **Título:** `[QA Persona: <Nome>] <Descrição concisa da falha>`
-     * **Contexto:** Persona utilizada, Device, Rede, Viewport.
-     * **URL / Rota:** Link da tela afetada.
-     * **Step-by-Step de Reprodução:** Passos determinísticos para replicar o erro.
-     * **Comportamento Esperado vs. Obtido:** Logs de erro, status code ou prints.
+1. **Inicialização da Matriz e Isolamento de Sessão**:
+   * **Criar/Carregar Estado**: Antes da primeira execução, criar ou carregar `.agentic-qa/latest-run.json` populando a lista de combinações $(P, S)$ com status `pending`.
+   * **Isolamento Estrito de Sessão**: Ao trocar de persona, **limpar obrigatoriamente** todos os cookies, `localStorage`, `sessionStorage` e dados de navegação no browser (`browser` / `xd://browser`) para evitar contaminação de contexto entre perfis.
+
+2. **Loop Principal de Emulação**:
+   * Para cada persona $P$ em `personas/*.yaml`:
+     * Para cada story $S$ em `stories/*.md`:
+       a. Se a célula $(P, S)$ em `latest-run.json` já estiver `passed`, pular (garantindo retomada resiliente).
+       b. **Configurar Browser**: Limpar sessão anterior e aplicar `viewport`, `user-agent`, throttling de rede e `locale` da persona $P$.
+       c. **Executar Roteiro**: Ler `product/<feature>.md` e seguir os passos de $S$ aplicando os limites de paciência e timeouts de $P$.
+       d. **Registrar no Estado**: Atualizar a célula em `latest-run.json` com `status: "passed"` ou `"failed"`, incluindo duração e artefatos/screenshots.
+
+3. **Registro de Falhas (Issue Creation)**:
+   * Registrar falha ao detectar: erros de console não-tratados, status HTTP 5xx, falhas de asserção visual/DOM ou timeouts estourados.
+   * **Deduplicação**: Buscar em issues abertas (`issue://` ou CLI git) antes de registrar.
+   * **Abrir Issue**: Registrar com o template:
+     * **Título**: `[QA Persona: <Nome>] <Descrição concisa da falha>`
+     * **Contexto**: Persona utilizada, Device, Rede, Viewport.
+     * **URL / Rota**: Link da tela afetada.
+     * **Step-by-Step de Reprodução**: Passos determinísticos para replicar o erro.
+     * **Comportamento Esperado vs. Obtido**: Logs de erro, status code ou prints.
+   * **Critério de Conclusão**: Todas as combinações $(P, S)$ foram executadas em browser real; falhas foram registradas em issues deduplicadas.
 
 ---
 
-### Fase 2: Triagem e Resolução (Engineering & Review Agents)
+### Fase 2: Triagem e Resolução Paralela (Engenharia & Review)
 
-1. **Engenheiro Frontend (Análise):**
-   * Varrer issues abertas geradas na Fase 1.
-   * Cruzar o step-by-step com a codebase do repositório.
-   * Adicionar comentário técnico na issue propondo a causa raiz, estratégia de fix e trade-offs.
+1. **Análise de Causa Raiz**:
+   * Varrer issues abertas de QA.
+   * Cruzar o step-by-step com a codebase e identificar arquivo/linha causadores.
 
-2. **Subagentes Paralelos de Fix (PR Spawning):**
-   * Instanciar subagentes em paralelo para cada issue analisada.
-   * Se o grau de confiança da correção for alto: aplicar fix no código, validar testes unitários/E2E e abrir Pull Request referenciando a issue (`Fixes #<id>`).
-   * Se o grau de confiança for baixo ou inconsistente: comentar `wontfix` com a justificativa técnica.
+2. **Correção Paralela (Subagentes `task`)**:
+   * Disparar subagentes `task` em paralelo para cada issue analisada.
+   * Cada subagente deve:
+     * Reproduzir o erro em ambiente isolado.
+     * Aplicar a correção mínima necessária mantendo a suíte de testes verde.
+     * Re-executar o roteiro de QA com a persona afetada confirmando a resolução verde.
+     * Abrir Pull Request ou commit referenciando a issue (`Fixes #<id>`).
+     * Se a correção não for viável ou for comportamento pretendido: comentar justificativa técnica `wontfix`.
 
-3. **Reviewer Agent (Auditoria e Pré-Aprovação):**
+3. **Auditoria e Pré-Aprovação**:
    * Analisar os diffs das PRs geradas.
-   * Validar breaking changes, cobertura de testes e aderência às regras do repositório.
-   * Adicionar comentários de revisão e pré-aprovar (`LGTM`) ou solicitar ajustes.
-   * Encaminhar casos duvidosos para triagem manual humana.
+   * Validar ausência de breaking changes, regressões e aderência às regras do repositório.
+   * **Critério de Conclusão**: Todas as issues abertas possuem PR verificado verde ou justificativa `wontfix` registrada.

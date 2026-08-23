@@ -6,20 +6,17 @@ Este monorepo contém habilidades que ajudam agentes de inteligência artificial
 
 ## 📦 Skills Disponíveis
 
-| Nome | Descrição |
-| ---- | --------- |
-| [agentic-qa](./skills/agentic-qa/SKILL.md) | Skill de Agentic QA & testes E2E com emulação de personas, discovery de bugs, validação de fluxos, triagem de issues e PRs autônomos. |
-| [opencode-agent-optimizer](./skills/opencode-agent-optimizer/SKILL.md) | Otimiza configurações e modelos do OpenCode Go (budget, skills, MCPs) via regras determinísticas de alocação. |
+| Nome | Descrição | Comando de Instalação |
+| ---- | --------- | --------------------- |
+| [agentic-qa](./skills/agentic-qa/SKILL.md) | Suíte autônoma de QA & testes E2E com emulação de personas, discovery de bugs, triagem de issues e correções paralelas. | `npx skills add github:PauloHFS/ai-agent-skills/skills/agentic-qa` |
+| [opencode-agent-optimizer](./skills/opencode-agent-optimizer/SKILL.md) | Otimiza configurações e modelos do OpenCode Go (budget, skills, MCPs) via regras determinísticas de alocação. | `npx skills add github:PauloHFS/ai-agent-skills/skills/opencode-agent-optimizer` |
 
 ## ⚙️ Como Instalar
 
-Você pode adicionar qualquer uma dessas skills diretamente no seu agente local usando a CLI do ecosistema.
-
-Por exemplo, para instalar o `opencode-agent-optimizer`:
+Você pode copiar e executar o comando de instalação diretamente da tabela acima utilizando a CLI do ecossistema:
 
 ```bash
-# Exemplo genérico, substitua de acordo com a ferramenta de CLI que você utiliza:
-npx skills add github:PauloHFS/ai-agent-skills/skills/opencode-agent-optimizer
+npx skills add github:PauloHFS/ai-agent-skills/skills/<nome-da-skill>
 ```
 
 Ou, se preferir adicionar manualmente:

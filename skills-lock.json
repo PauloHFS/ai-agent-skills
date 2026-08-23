@@ -31,6 +31,30 @@
       "skillPath": "skills/llm-security-assessment/SKILL.md",
       "computedHash": "12167c28d3b7e4a3292359691b010a2205550b2250aa90271e7f06f93a2d91c9"
     },
+    "prelaunch-backend": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/prelaunch-backend/SKILL.md",
+      "computedHash": "52167fd0f897871cedea69ba82c1566c7f8abe17c4f4dddf90d45d9bb2a6ff01"
+    },
+    "prelaunch-frontend": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/prelaunch-frontend/SKILL.md",
+      "computedHash": "3303f5b7628516f35b8907543a7d8778a9293adab8c2bcea7ee2b10fbbceeb21"
+    },
+    "prelaunch-ml-genai": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/prelaunch-ml-genai/SKILL.md",
+      "computedHash": "1be35b9aa6333f5f8fc67f36feec20e06aa8155e56946689f13baaf2a7ece9ff"
+    },
+    "prelaunch-mobile": {
+      "source": "PauloHFS/ai-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/prelaunch-mobile/SKILL.md",
+      "computedHash": "1292a1aba9dc22cf2e8d66a3dc49bebe14308438030b919daf9193b52d5efd9e"
+    },
     "secure-coding": {
       "source": "PauloHFS/ai-agent-skills",
       "sourceType": "github",
